@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class AirplaneController : MonoBehaviour
 {
-    [Header("Настройки движения")]
+    [Header("Move settings")]
     [SerializeField] public float moveSpeed = 20f;
     [SerializeField] public float lateralSpeed = 15f;
     [SerializeField] public float maxForwardSpeed = 80f;
