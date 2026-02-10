@@ -36,8 +36,16 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        plane = Object.FindFirstObjectByType<AirplaneController>();
-        ringSpawner = Object.FindFirstObjectByType<RingSpawner>();
+        // Получаем контроллер от PlayerSpawner
+        plane = PlayerSpawner.PlayerController;
+
+        // Или ищем если спавнер не найден (fallback)
+        if (plane == null)
+        {
+            plane = FindFirstObjectByType<AirplaneController>();
+        }
+
+        ringSpawner = FindFirstObjectByType<RingSpawner>();
 
         if (plane != null)
             plane.AddForwardSpeed(baseSpeed - plane.moveSpeed);
@@ -52,7 +60,7 @@ public class GameManager : MonoBehaviour
             TogglePause();
         }
 
-        if (!isPaused && gameOverPanel == null || !gameOverPanel.activeSelf)
+        if (!isPaused && (gameOverPanel == null || !gameOverPanel.activeSelf))
         {
             if (speedText) speedText.text = "Speed: " + plane.moveSpeed.ToString("F0") + " km/h";
             if (scoreText) scoreText.text = "Score: " + ringsPassed;
