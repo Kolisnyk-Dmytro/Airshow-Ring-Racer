@@ -9,7 +9,6 @@ public class MissZone : MonoBehaviour
             Ring ring = GetComponentInParent<Ring>();
             if (!ring.hasPassed)
             {
-                Debug.LogError("💀 MISSED RING!");
                 GameManager.Instance.GameOver();
             }
         }

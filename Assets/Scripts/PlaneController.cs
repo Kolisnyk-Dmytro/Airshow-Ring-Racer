@@ -14,14 +14,57 @@ public class AirplaneController : MonoBehaviour
 
     private CharacterController cc;
     private Vector3 moveDirection;
+    private bool controllerReady = false;
 
     void Awake()
     {
         cc = GetComponent<CharacterController>();
+        ValidateController();
+    }
+
+    void OnEnable()
+    {
+        ValidateController();
+    }
+
+    void ValidateController()
+    {
+        if (cc == null)
+        {
+            cc = GetComponent<CharacterController>();
+        }
+
+        if (cc != null && !cc.enabled)
+        {
+            Debug.LogWarning("CharacterController был отключён, включаем: " + gameObject.name, this);
+            cc.enabled = true;
+        }
+
+        controllerReady = (cc != null && cc.enabled);
     }
 
     void Update()
     {
+        // Проверка каждый кадр
+        if (cc == null)
+        {
+            Debug.LogError("CharacterController отсутствует!", this);
+            return;
+        }
+
+        if (!cc.enabled)
+        {
+            Debug.LogWarning("CharacterController отключён, пробуем включить", this);
+            cc.enabled = true;
+            return;
+        }
+
+        if (!gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
+        // Основная логика движения
         Vector3 right = Camera.main.transform.right;
         Vector3 up = Camera.main.transform.up;
         right.Normalize();
